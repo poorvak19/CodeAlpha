@@ -1,0 +1,38 @@
+import pandas as pd
+from textblob import TextBlob
+import matplotlib.pyplot as plt
+data = {
+    'Review': [
+        'The product quality is amazing',
+        'Very bad customer service',
+        'Delivery was okay',
+        'I really loved this product',
+        'Waste of money'
+    ]
+}
+
+df = pd.DataFrame(data)
+print(df)
+sentiments = []
+
+for review in df['Review']:
+    analysis = TextBlob(review)
+    polarity = analysis.sentiment.polarity
+
+    if polarity > 0:
+        sentiments.append('Positive')
+    elif polarity < 0:
+        sentiments.append('Negative')
+    else:
+        sentiments.append('Neutral')
+
+
+df['Sentiment'] = sentiments
+print(df)
+sentiment_count = df['Sentiment'].value_counts()
+print(sentiment_count)
+plt.bar(sentiment_count.index, sentiment_count.values)
+plt.title('Sentiment Analysis Results')
+plt.xlabel('Sentiment')
+plt.ylabel('Count')
+plt.show()
